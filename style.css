@@ -1,0 +1,179 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f5f5f5;
+  color: #333;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#app {
+  display: flex;
+  height: 100vh;
+}
+
+/* ---- Sidebar ---- */
+#sidebar {
+  width: 260px;
+  min-width: 200px;
+  background: #2c2c2e;
+  color: #eee;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #444;
+}
+
+#sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 12px;
+  border-bottom: 1px solid #444;
+}
+
+#sidebar-header h1 {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+#btn-new {
+  background: #0a84ff;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+#btn-new:hover {
+  background: #0070e0;
+}
+
+#memo-list {
+  list-style: none;
+  overflow-y: auto;
+  flex: 1;
+}
+
+#memo-list li {
+  padding: 10px 12px;
+  cursor: pointer;
+  border-bottom: 1px solid #3a3a3c;
+  transition: background 0.1s;
+}
+
+#memo-list li:hover {
+  background: #3a3a3c;
+}
+
+#memo-list li.active {
+  background: #0a84ff22;
+  border-left: 3px solid #0a84ff;
+}
+
+.list-title {
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.list-date {
+  font-size: 0.72rem;
+  color: #999;
+  margin-top: 3px;
+}
+
+/* ---- Editor ---- */
+#editor {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
+
+#editor-placeholder {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #aaa;
+  font-size: 0.95rem;
+}
+
+#editor-area {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 24px;
+  gap: 12px;
+}
+
+#memo-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  border: none;
+  border-bottom: 1px solid #e0e0e0;
+  padding: 4px 0;
+  outline: none;
+  color: #222;
+}
+
+#memo-body {
+  flex: 1;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  border: none;
+  outline: none;
+  resize: none;
+  color: #333;
+}
+
+#editor-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+  border-top: 1px solid #eee;
+}
+
+#memo-date {
+  font-size: 0.75rem;
+  color: #aaa;
+}
+
+#btn-delete {
+  background: none;
+  border: 1px solid #e55;
+  color: #e55;
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+#btn-delete:hover {
+  background: #ffeaea;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 600px) {
+  #sidebar {
+    width: 100%;
+    height: 40vh;
+    border-right: none;
+    border-bottom: 1px solid #444;
+  }
+
+  #app {
+    flex-direction: column;
+  }
+}
