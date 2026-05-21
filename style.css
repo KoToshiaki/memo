@@ -4,6 +4,9 @@
   padding: 0;
 }
 
+/* hidden 属性が display:flex に上書きされないよう明示 */
+[hidden] { display: none !important; }
+
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   background: #f5f5f5;
@@ -14,7 +17,39 @@ body {
 
 #app {
   display: flex;
+  flex-direction: column;
   height: 100vh;
+}
+
+/* ---- Tabs ---- */
+#tab-bar {
+  display: flex;
+  background: #1c1c1e;
+  border-bottom: 1px solid #444;
+  padding: 0 8px;
+  flex-shrink: 0;
+}
+
+.tab {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: #999;
+  padding: 10px 18px;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.tab:hover { color: #eee; }
+.tab.active { color: #0a84ff; border-bottom-color: #0a84ff; }
+
+/* ---- Tab Panels ---- */
+.tab-panel {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
 }
 
 /* ---- Sidebar ---- */
@@ -52,14 +87,45 @@ body {
   cursor: pointer;
 }
 
-#btn-new:hover {
-  background: #0070e0;
+#btn-new:hover { background: #0070e0; }
+
+#search-bar {
+  padding: 8px 10px;
+  border-bottom: 1px solid #444;
+}
+
+#search-input {
+  width: 100%;
+  background: #3a3a3c;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  color: #eee;
+  font-size: 0.85rem;
+  outline: none;
+}
+
+#search-input::placeholder { color: #777; }
+#search-input:focus { background: #48484a; }
+
+.list-title mark {
+  background: #ffdd57;
+  color: #222;
+  border-radius: 2px;
+  padding: 0 1px;
 }
 
 #memo-list {
   list-style: none;
   overflow-y: auto;
   flex: 1;
+}
+
+#search-empty {
+  padding: 16px 12px;
+  color: #777;
+  font-size: 0.85rem;
+  text-align: center;
 }
 
 #memo-list li {
@@ -69,9 +135,7 @@ body {
   transition: background 0.1s;
 }
 
-#memo-list li:hover {
-  background: #3a3a3c;
-}
+#memo-list li:hover { background: #3a3a3c; }
 
 #memo-list li.active {
   background: #0a84ff22;
@@ -160,12 +224,218 @@ body {
   cursor: pointer;
 }
 
-#btn-delete:hover {
-  background: #ffeaea;
+#btn-delete:hover { background: #ffeaea; }
+
+/* ---- Calendar Layout ---- */
+#calendar-left {
+  width: 340px;
+  min-width: 280px;
+  background: #2c2c2e;
+  color: #eee;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 16px;
+  gap: 12px;
+  border-right: 1px solid #444;
+  overflow-y: auto;
 }
+
+#cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#cal-month-label {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+#cal-prev, #cal-next {
+  background: none;
+  border: none;
+  color: #aaa;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+#cal-prev:hover, #cal-next:hover { color: #eee; background: #3a3a3c; }
+
+#cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+}
+
+.cal-weekday {
+  font-size: 0.72rem;
+  color: #777;
+  padding: 4px 0;
+}
+
+#cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+}
+
+.cal-cell {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.82rem;
+  transition: background 0.1s;
+}
+
+.cal-cell:hover { background: #3a3a3c; }
+.cal-cell--empty { pointer-events: none; }
+
+.cal-day-num {
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.cal-cell--today .cal-day-num {
+  background: #0a84ff;
+  color: #fff;
+}
+
+.cal-cell--selected { background: #0a84ff22; }
+.cal-cell--selected:hover { background: #0a84ff33; }
+
+.cal-dot {
+  width: 4px;
+  height: 4px;
+  background: #0a84ff;
+  border-radius: 50%;
+  margin-top: 1px;
+}
+
+/* ---- Calendar Right Panel ---- */
+#calendar-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  gap: 16px;
+  background: #fff;
+  overflow-y: auto;
+}
+
+#cal-date-label {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #222;
+}
+
+#cal-events-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.cal-empty {
+  color: #aaa;
+  font-size: 0.875rem;
+}
+
+.cal-event-item {
+  background: #f8f8f8;
+  border-radius: 8px;
+  padding: 10px 40px 10px 12px;
+  position: relative;
+}
+
+.cal-event-title {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #222;
+}
+
+.cal-event-note {
+  font-size: 0.8rem;
+  color: #777;
+  margin-top: 4px;
+  white-space: pre-wrap;
+}
+
+.cal-event-delete {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  background: none;
+  border: 1px solid #e55;
+  color: #e55;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.cal-event-delete:hover { background: #ffeaea; }
+
+#cal-add-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid #eee;
+  padding-top: 16px;
+}
+
+#cal-event-title {
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+#cal-event-title:focus { border-color: #0a84ff; }
+
+#cal-event-note {
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 0.85rem;
+  resize: none;
+  height: 72px;
+  outline: none;
+  font-family: inherit;
+}
+
+#cal-event-note:focus { border-color: #0a84ff; }
+
+#cal-btn-add {
+  align-self: flex-start;
+  background: #0a84ff;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 7px 16px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+#cal-btn-add:hover { background: #0070e0; }
 
 /* ---- Responsive ---- */
 @media (max-width: 600px) {
+  #tab-memo, #tab-calendar { flex-direction: column; }
+
   #sidebar {
     width: 100%;
     height: 40vh;
@@ -173,7 +443,11 @@ body {
     border-bottom: 1px solid #444;
   }
 
-  #app {
-    flex-direction: column;
+  #calendar-left {
+    width: 100%;
+    min-width: unset;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid #444;
   }
 }

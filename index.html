@@ -8,24 +8,55 @@
 </head>
 <body>
   <div id="app">
-    <aside id="sidebar">
-      <div id="sidebar-header">
-        <h1>メモ</h1>
-        <button id="btn-new">＋ 新規</button>
+    <nav id="tab-bar">
+      <button class="tab active" data-tab="memo">メモ</button>
+      <button class="tab" data-tab="calendar">カレンダー</button>
+    </nav>
+
+    <div id="tab-memo" class="tab-panel">
+      <aside id="sidebar">
+        <div id="sidebar-header">
+          <h1>メモ</h1>
+          <button id="btn-new">＋ 新規</button>
+        </div>
+        <div id="search-bar">
+          <input id="search-input" type="search" placeholder="検索...">
+        </div>
+        <ul id="memo-list"></ul>
+      </aside>
+      <main id="editor">
+        <div id="editor-placeholder">メモを選択するか、新規作成してください</div>
+        <div id="editor-area" hidden>
+          <input id="memo-title" type="text" placeholder="タイトル">
+          <textarea id="memo-body" placeholder="本文を入力..."></textarea>
+          <div id="editor-footer">
+            <span id="memo-date"></span>
+            <button id="btn-delete">削除</button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div id="tab-calendar" class="tab-panel" hidden>
+      <div id="calendar-left">
+        <div id="cal-header">
+          <button id="cal-prev">&#8249;</button>
+          <span id="cal-month-label"></span>
+          <button id="cal-next">&#8250;</button>
+        </div>
+        <div id="cal-weekdays"></div>
+        <div id="cal-grid"></div>
       </div>
-      <ul id="memo-list"></ul>
-    </aside>
-    <main id="editor">
-      <div id="editor-placeholder">メモを選択するか、新規作成してください</div>
-      <div id="editor-area" hidden>
-        <input id="memo-title" type="text" placeholder="タイトル">
-        <textarea id="memo-body" placeholder="本文を入力..."></textarea>
-        <div id="editor-footer">
-          <span id="memo-date"></span>
-          <button id="btn-delete">削除</button>
+      <div id="calendar-right">
+        <div id="cal-date-label">日付を選択してください</div>
+        <ul id="cal-events-list"></ul>
+        <div id="cal-add-form" hidden>
+          <input id="cal-event-title" type="text" placeholder="予定のタイトル">
+          <textarea id="cal-event-note" placeholder="メモ（任意）"></textarea>
+          <button id="cal-btn-add">＋ 追加</button>
         </div>
       </div>
-    </main>
+    </div>
   </div>
   <script src="app.js"></script>
 </body>
